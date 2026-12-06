@@ -1,7 +1,16 @@
-import { LEGAL } from '@/lib/legal'
+import Link from 'next/link'
+import { LEGAL, contactEmail } from '@/lib/legal'
 
-/** A value from the legal config, or a neutral "To be added" line when it's not filled in yet. */
+/** A value from the legal config, or a neutral fallback when it's not filled in yet. */
 export function L({ k, mailto = false }: { k: 'address' | 'contactEmail' | 'phone' | 'lastUpdated' | 'supabaseRegion' | 'reportRetention'; mailto?: boolean }) {
+  if (k === 'contactEmail') {
+    const email = contactEmail()
+    if (!email) {
+      return <Link href="/report" className="text-accent" data-testid="legal-contact-form">the contact form</Link>
+    }
+    if (mailto) return <a href={`mailto:${email}`} className="text-accent">{email}</a>
+    return <>{email}</>
+  }
   const v = LEGAL[k]
   if (!v) return <span className="text-ink-3 italic" data-testid="legal-tba">To be added</span>
   if (mailto) return <a href={`mailto:${v}`} className="text-accent">{v}</a>

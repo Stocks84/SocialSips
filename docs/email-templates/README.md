@@ -56,6 +56,8 @@ Do this after Resend custom SMTP is on. On the free plan, a “Powered by Supaba
 
 ## Footer (already in the HTML)
 
-Social Sips · willsto84@gmail.com · Impressum and Privacy on https://social-sips.app
+Social Sips · hello@social-sips.app · Impressum and Privacy on https://social-sips.app
+
+`hello@social-sips.app` is the planned project mailbox. It goes live once the social-sips.app domain does. Until then, do not treat this address as a working inbox.
 
 No home address is in these emails.

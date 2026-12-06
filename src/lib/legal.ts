@@ -10,8 +10,6 @@ export const LEGAL = {
    * and § 5 ECG does not apply. Switch to a full postal/c/o address here (and restore the phone row) once Social Sips earns money.
    */
   address: 'Klagenfurt am Wörthersee, Austria' as string | null,
-  /** [CONTACT EMAIL] Point of contact for users and authorities (DSA Art. 11–12). */
-  contactEmail: 'willsto84@gmail.com' as string | null,
   /** Only needed once commercial (§ 5 ECG). Not shown in hobby mode. */
   phone: null as string | null,
   /** [DATE] "Last updated" date shown on Privacy and Terms, e.g. '21 October 2026'. */
@@ -27,3 +25,15 @@ export const LEGAL = {
 } as const
 
 export type LegalKey = keyof typeof LEGAL
+
+/**
+ * Public contact address for the Impressum, Privacy and Terms pages.
+ * Comes from NEXT_PUBLIC_CONTACT_EMAIL so it is not hard-coded in the repo.
+ * Returns null if the variable is missing or blank; callers must still render.
+ */
+export function contactEmail(): string | null {
+  const raw = process.env.NEXT_PUBLIC_CONTACT_EMAIL
+  if (typeof raw !== 'string') return null
+  const email = raw.trim()
+  return email || null
+}

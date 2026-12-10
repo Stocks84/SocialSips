@@ -31,8 +31,10 @@ export default async function AuthButton({ openReports = 0 }: { openReports?: nu
         title="Edit profile"
         data-testid="nav-edit-profile"
       >
-        <Icon icon={faGear} className="text-icon-md" />
-        <CountBadge count={openReports} testId="gear-report-count" className="absolute right-0 top-1" />
+        <span className="relative inline-flex">
+          <Icon icon={faGear} className="text-icon-md" />
+          <CountBadge count={openReports} testId="gear-report-count" className="absolute -right-2.5 -top-2" />
+        </span>
       </Link>
     </div>
   )

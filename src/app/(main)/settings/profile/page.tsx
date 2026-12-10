@@ -26,10 +26,7 @@ export default async function EditProfilePage() {
     <>
       <Link href={`/profile/${me.username}`} className="text-sm text-ink-2 hover:text-ink">← Back to your profile</Link>
       <div className="mt-3"><PageHeader title="Edit profile" subtitle="This is what others see on your profile." /></div>
-      {suspended ? <SuspendedFormBlock action="edit your profile" reason={suspended.reason} /> : (
-        <ProfileForm action={updateProfile} defaults={me} avatarIsOwn={isOwnStorageUrl(me.avatar_url)} />
-      )}
-      <ul className="mt-8 space-y-3" aria-label="More settings">
+      <ul className="mb-8 space-y-3" aria-label="More settings">
         {isAdmin && (
           <li>
             <Link
@@ -59,6 +56,9 @@ export default async function EditProfilePage() {
           </Link>
         </li>
       </ul>
+      {suspended ? <SuspendedFormBlock action="edit your profile" reason={suspended.reason} /> : (
+        <ProfileForm action={updateProfile} defaults={me} avatarIsOwn={isOwnStorageUrl(me.avatar_url)} />
+      )}
     </>
   )
 }

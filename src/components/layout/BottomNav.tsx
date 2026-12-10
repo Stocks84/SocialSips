@@ -19,7 +19,7 @@ export default function BottomNav() {
   const pathname = usePathname()
   return (
     <nav
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-rule bg-surface safe-bottom pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-rule bg-surface safe-bottom"
       aria-label="Tab bar"
     >
       <ul className="grid grid-cols-5">

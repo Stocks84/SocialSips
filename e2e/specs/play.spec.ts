@@ -32,11 +32,12 @@ test.describe('play', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/feed')
     const nav = page.locator('nav[aria-label="Tab bar"]')
-    await expect(nav.locator('a[href="/play"]')).toBeVisible()
+    // Play is the hub tab: it opens /games, and Games, Dice & cards and Dares sit under it.
+    await expect(nav.locator('a[href="/games"]')).toBeVisible()
     await expect(nav).toContainText('Play')
   })
 
-  test('tab bar has a Games tab that does not highlight Feed', async ({ page }) => {
+  test('Play tab covers /games and does not highlight Feed', async ({ page }) => {
     await passAgeGate(page)
     await page.setViewportSize({ width: 360, height: 800 })
     await page.goto('/games')
@@ -44,7 +45,7 @@ test.describe('play', () => {
     const nav = page.locator('nav[aria-label="Tab bar"]')
     const games = nav.locator('a[href="/games"]')
     await expect(games).toBeVisible()
-    await expect(games).toContainText('Games')
+    await expect(games).toContainText('Play')
     await expect(games).toHaveAttribute('aria-current', 'page')
     await expect(nav.locator('a[href="/feed"]')).not.toHaveAttribute('aria-current', 'page')
     await expect(nav.getByTestId('nav-add')).not.toHaveAttribute('aria-current', 'page')

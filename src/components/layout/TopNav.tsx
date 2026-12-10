@@ -12,7 +12,7 @@ export default function TopNav({ isAdmin = false, openReports = 0 }: { isAdmin?:
         <div className="flex h-16 items-center justify-between gap-1 sm:gap-3">
           <Link href="/" className="inline-flex min-h-11 shrink-0 items-center font-display text-wordmark text-ink">Social Sips</Link>
           <NavLinks items={items} openReports={openReports} />
-          <AuthButton />
+          <AuthButton openReports={openReports} />
         </div>
         <div className="rule-double" aria-hidden="true" />
       </div>

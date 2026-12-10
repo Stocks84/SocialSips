@@ -86,6 +86,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  // Lets the page draw under the iPhone notch / home indicator so env(safe-area-inset-*) reports real values.
+  // The tab bar (.safe-bottom + side insets) and the header (.safe-top) pad for them.
+  viewportFit: 'cover',
   // No maximumScale / userScalable: pinch-zoom must stay available (WCAG 1.4.4 Resize Text).
   // iOS focus-zoom is avoided instead by keeping form controls at 16px (see .input in globals.css).
   themeColor: [

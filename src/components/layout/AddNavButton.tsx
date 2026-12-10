@@ -14,7 +14,7 @@ const OPTIONS = [
  * The nav "Add" control: a menu to choose Add a game or Add a drink.
  * Used in the desktop top nav and the mobile tab bar (both stay in the DOM; `variant` matches each).
  */
-export default function AddNavButton({ variant, active, compactLabel = false }: { variant: 'tab' | 'link'; active: boolean; compactLabel?: boolean }) {
+export default function AddNavButton({ variant, active }: { variant: 'tab' | 'link'; active: boolean }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -98,17 +98,20 @@ export default function AddNavButton({ variant, active, compactLabel = false }: 
           aria-current={active ? 'page' : undefined}
           data-testid="nav-add"
           title="Add"
-          className={`relative flex h-14 w-full flex-col items-center justify-center gap-1 min-w-0 font-semibold text-tab ${active ? 'text-ink' : 'text-ink-2 hover:text-ink'}`}
+          className={`group relative flex h-[60px] w-full flex-col items-center justify-center gap-[5px] min-w-0 font-semibold text-tab focus-visible:outline-none ${active ? 'text-accent' : 'text-ink-2 hover:text-ink'}`}
           onClick={toggle}
         >
-          {active && <span aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-5 bg-accent" />}
-          <span className="relative">
-            <Icon icon={faPlus} className="text-icon-lg" />
+          {active && <span aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-6 bg-accent" />}
+          {/* 22px slot like the other tabs; the 28px circle is drawn centred on it, so the label baseline matches. */}
+          <span className="relative block h-[22px] w-[22px]">
+            <span
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-on-accent group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-focus"
+            >
+              <Icon icon={faPlus} className="text-icon-md" />
+            </span>
           </span>
-          <span
-            data-testid="tab-label"
-            className={compactLabel ? 'max-w-full whitespace-nowrap tracking-tight' : 'max-w-full truncate px-0.5'}
-          >Add</span>
+          <span data-testid="tab-label" className="max-w-full px-0.5">Add</span>
           {/* Same slot as TabPending on the other tabs, so the icon and label share their baseline. */}
           <span aria-hidden="true" className="mt-0.5 h-0.5 w-5 bg-transparent" />
         </button>

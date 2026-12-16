@@ -338,7 +338,6 @@
   }
   .input:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  .input-error,
   .input[aria-invalid="true"] { border-color: var(--color-danger) !important; }
 
   .label {
@@ -424,12 +423,6 @@
 
 /* ─── 6. Utility layer ────────────────────────────────────────────────────── */
 @layer utilities {
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-hide::-webkit-scrollbar { display: none; }
-
   /* Safe area padding for PWA on iPhone notches */
   .safe-top    { padding-top: env(safe-area-inset-top); }
   .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }

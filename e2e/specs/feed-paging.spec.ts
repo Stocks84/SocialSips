@@ -1,21 +1,11 @@
 import { test, expect } from '@playwright/test'
+import { passAgeGate } from '../helpers/age-gate'
 
 const CURSOR = /before=\d{4}-\d{2}-\d{2}T[^&]+_[0-9a-f-]{36}/i
 
-async function passAgeGate(page: import('@playwright/test').Page) {
-  await page.goto('/feed')
-  if (page.url().includes('/age-gate')) {
-    await page.locator('#dob').fill('1990-01-01')
-    await Promise.all([
-      page.waitForURL(/\/feed/).catch(() => {}),
-      page.locator('form button[type=submit], form button').first().click(),
-    ])
-  }
-}
-
 test.describe('feed paging', () => {
   test('first page stays at 20 items and Load more uses a keyset cursor', async ({ page }) => {
-    await passAgeGate(page)
+    await passAgeGate(page, '/feed')
     await page.goto('/feed')
     const items = page.locator('[data-testid=feed-items] > *')
     const count = await items.count()

@@ -37,4 +37,4 @@ export const tabBarItems = [
   { href: '/memes', label: 'Memes', icon: faFaceGrinSquintTears },
 ] as const
 
-export { isNavActive, isTabBarActive, navHrefsForActive, playHubSection, ADD_HREFS, PLAY_HUB_PREFIXES } from '@/lib/nav-active'
+export { isNavActive, isTabBarActive, navHrefsForActive } from '@/lib/nav-active'

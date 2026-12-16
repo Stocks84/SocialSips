@@ -1,24 +1,14 @@
 import { test, expect } from '@playwright/test'
+import { passAgeGate } from '../helpers/age-gate'
 
 /** Port of the age-gate + nav slice of ss-e2e/play.js (dice RNG bits left in ss-e2e). */
-async function passAgeGate(page: import('@playwright/test').Page) {
-  await page.goto('/play')
-  if (page.url().includes('/age-gate')) {
-    await page.locator('#dob').fill('1990-01-01')
-    await Promise.all([
-      page.waitForURL(/\/play/).catch(() => {}),
-      page.locator('form button[type=submit], form button').first().click(),
-    ])
-  }
-}
-
 test.describe('play', () => {
   test('age gate then play routes open', async ({ page }) => {
     for (const path of ['/play', '/play/dice', '/play/kings-cup']) {
       await page.goto(path)
       expect(page.url()).toContain('/age-gate?redirectTo=' + encodeURIComponent(path))
     }
-    await passAgeGate(page)
+    await passAgeGate(page, '/play')
     await expect(page).toHaveURL(/\/play$/)
     for (const path of ['/play', '/play/dice', '/play/kings-cup']) {
       const res = await page.goto(path)
@@ -28,7 +18,7 @@ test.describe('play', () => {
   })
 
   test('feed tab bar includes Play', async ({ page }) => {
-    await passAgeGate(page)
+    await passAgeGate(page, '/play')
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/feed')
     const nav = page.locator('nav[aria-label="Tab bar"]')
@@ -38,7 +28,7 @@ test.describe('play', () => {
   })
 
   test('Play tab covers /games and does not highlight Feed', async ({ page }) => {
-    await passAgeGate(page)
+    await passAgeGate(page, '/play')
     await page.setViewportSize({ width: 360, height: 800 })
     await page.goto('/games')
     await expect(page).toHaveURL(/\/games$/)
@@ -52,7 +42,7 @@ test.describe('play', () => {
   })
 
   test('dice page rolls default two dice', async ({ page }) => {
-    await passAgeGate(page)
+    await passAgeGate(page, '/play')
     await page.goto('/play/dice')
     await page.locator('[data-testid=roll]').click()
     await expect(page.locator('[data-testid=roll]')).toBeEnabled({ timeout: 10_000 })

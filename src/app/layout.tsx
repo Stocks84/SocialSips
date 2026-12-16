@@ -116,18 +116,6 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png" />
       </head>
       <body className="font-sans antialiased min-h-dvh flex flex-col">
-        {/*
-         * TODO: Wrap children in a <Providers> component once auth is set up.
-         * Providers will include:
-         *   - Supabase auth context
-         *   - Toast/notification provider (e.g. react-hot-toast)
-         *   - Any global modal providers
-         *
-         * Example:
-         *   <Providers>
-         *     {children}
-         *   </Providers>
-         */}
         {children}
         <LegalFooter />
         <ServiceWorkerRegister />

@@ -1,5 +1,6 @@
 import TopNav from '@/components/layout/TopNav'
 import BottomNav from '@/components/layout/BottomNav'
+import PlayHubNav from '@/components/layout/PlayHubNav'
 import { Suspense } from 'react'
 import ActionErrorBanner from '@/components/ui/ActionErrorBanner'
 import SuspendedBanner from '@/components/ui/SuspendedBanner'
@@ -8,7 +9,7 @@ import WelcomeSlot, { WelcomeFallback } from '@/components/layout/WelcomeSlot'
 import { getWelcomeState } from '@/lib/server/welcome'
 import { getOpenReportCount } from '@/lib/queries/admin'
 
-/** App shell for signed-in / age-verified areas: top nav (desktop links ≥1024), tab bar (below 1024). */
+/** App shell for signed-in / age-verified areas: top nav (desktop links ≥1024), 5-slot tab bar and Play hub control (below 1024). */
 export default async function MainLayout({ children }: { children: React.ReactNode }) {
   const started = performance.now()
   // Kick welcome off now: it shares getViewer() (cached) and then loads the profile.
@@ -27,6 +28,7 @@ export default async function MainLayout({ children }: { children: React.ReactNo
     <div className="min-h-screen" data-tabbar="">
       <TopNav isAdmin={isAdmin} openReports={openReports} />
       <main className="page-container py-8">
+        <PlayHubNav />
         <Suspense fallback={null}><ActionErrorBanner /></Suspense>
         {suspended && <SuspendedBanner reason={suspended.reason} />}
         <Suspense fallback={<WelcomeFallback />}>
@@ -34,7 +36,7 @@ export default async function MainLayout({ children }: { children: React.ReactNo
         </Suspense>
         {children}
       </main>
-      <BottomNav isAdmin={isAdmin} openReports={openReports} />
+      <BottomNav />
     </div>
   )
 }

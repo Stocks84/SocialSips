@@ -6,6 +6,7 @@ import { getAccountPageData } from '@/lib/queries/settings'
 import { getViewer } from '@/lib/server/viewer'
 import { REPORT_REASONS } from '@/lib/validators/comment'
 import { formatDate } from '@/lib/format'
+import { signOut } from '@/app/(auth)/actions'
 import { deleteAccount, setBlock } from '../actions'
 import SubmitButton from '@/components/ui/SubmitButton'
 
@@ -54,6 +55,14 @@ export default async function AccountPage() {
         <h2 className="font-bold mb-2">Download my data</h2>
         <p className="text-sm text-ink-2 mb-3">A JSON file with everything we store about you.</p>
         <a href="/settings/account/export" className="btn-secondary text-sm" data-testid="export-link" download>Download my data</a>
+      </section>
+
+      <section className="card p-5 mb-6" data-testid="sign-out-section">
+        <h2 className="font-bold mb-2">Sign out</h2>
+        <p className="text-sm text-ink-2 mb-3">Sign out of Social Sips on this device.</p>
+        <form action={signOut}>
+          <SubmitButton className="btn-secondary text-sm" data-testid="sign-out-btn" pendingLabel="Signing out…">Sign out</SubmitButton>
+        </form>
       </section>
 
       <section className="card p-5 border-danger">

@@ -28,4 +28,13 @@ export const adminNavItem = { href: '/admin', label: 'Admin', icon: faShieldHalv
 /** `tabLabel` is a shorter label for the mobile tab bar (fits at 360px); the desktop nav uses `label`. */
 export type NavItem = { href: string; label: string; tabLabel?: string; icon: IconDefinition }
 
-export { isNavActive, navHrefsForActive, ADD_HREFS } from '@/lib/nav-active'
+/** Mobile tab bar (below 1024px): 5 slots. Play opens the hub at /games; Add is the centre menu button. */
+export const tabBarItems = [
+  { href: '/feed', label: 'Feed', icon: faNewspaper },
+  { href: '/games', label: 'Play', icon: faDice },
+  { href: '/games/new', label: 'Add', icon: faPlus },
+  { href: '/cocktails', label: 'Drinks', icon: faMartiniGlassCitrus },
+  { href: '/memes', label: 'Memes', icon: faFaceGrinSquintTears },
+] as const
+
+export { isNavActive, isTabBarActive, navHrefsForActive, playHubSection, ADD_HREFS, PLAY_HUB_PREFIXES } from '@/lib/nav-active'
